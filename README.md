@@ -1,63 +1,82 @@
-# AllWeather — TrafficMonitor Plugin
+<div align="center">
 
+# 🌤️ AllWeather
 
+**Worldwide weather plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) with dynamic day/night vector icons — no API keys required.**
+
+[![Build AllWeather](https://github.com/Jl3v/AllWeather/actions/workflows/main.yml/badge.svg)](https://github.com/Jl3v/AllWeather/actions/workflows/main.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Jl3v/AllWeather?include_prereleases&color=brightgreen)](https://github.com/Jl3v/AllWeather/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20x86-0078D6?logo=windows)](https://github.com/Jl3v/AllWeather/releases)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)](CMakeLists.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Lightweight worldwide weather plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) with dynamic day/night vector icons and zero API key setup.
+[English](#-features) • [Русский](#-возможности-ru) • [Installation](#-installation) • [Skin Integration](#-skin-integration-skinxml)
 
-*Русская версия инструкции ниже / Russian guide below.*
+</div>
 
 ---
 
-## Features
+## 📸 Preview
 
-- **Worldwide coverage (no API key required):** powered by [Open-Meteo](https://open-meteo.com/) with automatic model selection.
-- **Dynamic GDI+ weather icons:** clear sun / grey crescent moon, partly cloudy, overcast, fog, light & heavy rain, snow, and thunderstorm.
-- **Smart city search + 36 popular capitals:** type any city in any language or case (e.g. `london`, `москва`, `tokio`, `北京`), pick the exact match with country/region.
-- **7 UI languages (instant switching):** English, Русский, Español, Português, Deutsch, Français, 简体中文 (auto-detected on first launch).
-- **Flexible display:** °C / °F toggle, optional `+` sign, integer rounding, configurable refresh interval (10–60 min).
-- **Zero dependencies:** statically linked native C++ DLL (`x64` & `x86`).
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><b>Widget Preview</b></td>
+      <td align="center"><b>Settings Dialog</b></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <!-- Замени путь на свой скриншот виджета -->
+        <img src="assets/widget_preview.png" alt="AllWeather Widget Preview" width="220"/>
+      </td>
+      <td align="center">
+        <!-- Замени путь на свой скриншот окна настроек -->
+        <img src="assets/settings_dialog.png" alt="AllWeather Settings Dialog" width="420"/>
+      </td>
+    </tr>
+  </table>
+</div>
 
-## Installation
+---
 
-1. Download `AllWeather-x64.zip` (or `x86` for 32-bit TrafficMonitor) from [Releases](https://github.com/Jl3v/AllWeather/releases) or **Actions → Artifacts**.
-2. Close **TrafficMonitor**.
-3. Extract `AllWeather.dll` into `TrafficMonitor\plugins\`.
-4. Launch **TrafficMonitor** → Right-click → **Plugin Manager** → select **AllWeather** → **Options** to choose your language and city.
+## ✨ Features
 
-## Skin Integration (`skin.xml`)
+- 🌍 **Worldwide Weather (Zero Setup):** Powered by [Open-Meteo](https://open-meteo.com/) with automatic weather model selection. No registration, no API keys, no rate-limit headaches.
+- 🎨 **Dynamic GDI+ Vector Icons:** Crisp anti-aliased icons drawn natively with day/night awareness:
 
-To place the temperature and dynamic icon inside a custom TrafficMonitor skin, map the following plugin item IDs in your `skin.xml`:
+| Condition | Day | Night |
+| :--- | :---: | :---: |
+| Clear sky | ☀️ Sun with rays | 🌙 Grey crescent moon |
+| Partly cloudy / Overcast | ⛅ Sun + cloud | ☁️ Moon + cloud |
+| Fog / Mist | 🌫️ Sun + fog lines | 🌫️ Moon + fog lines |
+| Light / Heavy rain | 🌧️ Rain streaks | 🌧️ Rain streaks |
+| Snow | ❄️ Snowflakes | ❄️ Snowflakes |
+| Thunderstorm | ⛈️ Lightning bolt | ⛈️ Lightning bolt |
+
+- 🔎 **Smart Global Search + 36 Capitals:** Pick from 36 built-in world capitals (instant load) or search any city on Earth in any language or case (e.g., `london`, `москва`, `tokio`, `北京`), with region & country disambiguation.
+- 🌐 **7 UI Languages (Instant Switching):** English, Русский, Español, Português, Deutsch, Français, 简体中文 — auto-detected from Windows UI language on first launch.
+- 🌡️ **Flexible Display:** Toggle **°C / °F**, optional `+` sign for positive temperatures, integer rounding, and configurable refresh interval (`10`, `15`, `30`, or `60` min).
+- ⚡ **Lightweight & Standalone:** Pure native C++ DLL (`x64` & `x86`), statically linked (`/MT`) — no VC++ Redistributable or .NET runtime required.
+
+---
+
+## 📥 Installation
+
+1. Download **`AllWeather-x64.zip`** (or **`AllWeather-x86.zip`** for 32-bit TrafficMonitor) from the [**Releases**](https://github.com/Jl3v/AllWeather/releases) page.
+2. Close **TrafficMonitor** completely (Right-click → **Exit**).
+3. Extract `AllWeather.dll` into your `TrafficMonitor\plugins\` folder.
+4. Start **TrafficMonitor** → Right-click → **Other Functions** → **Plugin Management** → select **AllWeather** → **Options** to choose your language, city, and temperature format.
+
+> Configuration is automatically saved to `AllWeather.ini` in TrafficMonitor's config directory.
+
+---
+
+## 🧩 Skin Integration (`skin.xml`)
+
+To display temperature and the dynamic weather icon inside a custom TrafficMonitor skin, map these two plugin item IDs in your `skin.xml`:
 
 ```xml
 <plugin_map>
-  <AllWeather_Temperature>AllWeather_Temperature</AllWeather_Temperature>
-  <AllWeather_Icon>AllWeather_Icon</AllWeather_Icon>
+  <weather>AllWeather_Temperature</weather>
+  <weather_icon>AllWeather_Icon</weather_icon>
 </plugin_map>
-```
-
-> **Tip:** If you use Fahrenheit (`°F`) with decimal precision (e.g. `+102.4 °F`), make sure the temperature slot in your skin has a few extra pixels of width.
-
----
-
-## Возможности (RU)
-
-- **Погода по всему миру без API-ключей:** работает через [Open-Meteo](https://open-meteo.com/).
-- **Динамические векторные иконки (день/ночь):** солнце, серый полумесяц, облачность, туман, слабый и сильный дождь, снег, гроза.
-- **Удобный поиск любого города + 36 популярных столиц:** понимает ввод на русском, английском и других языках в любом регистре, показывает страну и регион для городов-тёзок.
-- **7 языков интерфейса (переключение на лету):** Русский, English, Español, Português, Deutsch, Français, 简体中文.
-- **Гибкое отображение:** переключение **°C / °F**, знак `+`, округление до целого, интервал обновления 10–60 мин.
-
-### Установка (RU)
-
-1. Скачайте `AllWeather-x64.zip` из раздела **Releases** (или из **Actions → Artifacts**).
-2. Закройте **TrafficMonitor**.
-3. Скопируйте `AllWeather.dll` в папку `TrafficMonitor\plugins\` (если ранее стоял `WeatherRU.dll` — удалите его).
-4. Запустите **TrafficMonitor** → ПКМ → **Управление плагинами** → **AllWeather** → **Опции**.
-
----
-
-
-## License
-
-[MIT](LICENSE)
