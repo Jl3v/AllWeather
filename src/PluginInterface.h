@@ -94,6 +94,7 @@ public:
     };
 
     virtual IPluginItem* GetItem(int index) = 0;
+    virtual int GetAPIVersion() const { return 5; }
     virtual void DataRequired() = 0;
     virtual OptionReturn ShowOptionsDialog(void* hParent) { return OR_OPTION_NOT_PROVIDED; }
     virtual const wchar_t* GetInfo(PluginInfoIndex index) = 0;
@@ -106,5 +107,4 @@ public:
     virtual void* GetCommandIcon(int command_index) { return nullptr; }
     virtual void OnPluginCommand(int command_index, void* hWnd, void* para) {}
     virtual int IsCommandChecked(int command_index) { return 0; }
-    virtual int GetAPIVersion() const { return 5; }
 };
