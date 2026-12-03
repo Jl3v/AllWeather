@@ -1,110 +1,61 @@
+/*********************************************************
+* TrafficMonitor 插件接口
+* Copyright (C) by Zhong Yang 2021
+* zhongyang219@hotmail.com
+**********************************************************/
 #pragma once
 
-// Official TrafficMonitor Plugin Interface (compatible with TrafficMonitor v1.84+)
+class IPluginDrawer;
 
+//插件显示项目的接口
 class IPluginItem
 {
 public:
-    enum MouseEventType
-    {
-        MT_LCLICKED,
-        MT_RCLICKED,
-        MT_DBCLICKED,
-        MT_WHEEL_UP,
-        MT_WHEEL_DOWN
-    };
-
-    enum MouseEventFlag
-    {
-        MF_TASKBAR_WND = 1 << 0
-    };
-
+    /**
+     * @brief   获取显示项目的名称
+     * @return  const wchar_t*
+     */
     virtual const wchar_t* GetItemName() const = 0;
+
+    /**
+     * @brief   获取显示项目的唯一ID
+     * @return  const wchar_t*
+     */
     virtual const wchar_t* GetItemId() const = 0;
+
+    /**
+     * @brief   获取项目标签的文本
+     * @return  const wchar_t*
+     */
     virtual const wchar_t* GetItemLableText() const = 0;
+
+    /**
+     * @brief   获取项目数值的文本
+     * @detail  由于此函数可能会被频繁调用，因此不要在这里获取监控数据，
+     *  而是在ITMPlugin::DataRequired函数中获取数据后保存起来，然后在这里返回获取的数值
+     * @return  const wchar_t*
+     */
     virtual const wchar_t* GetItemValueText() const = 0;
+
+    /**
+     * @brief   获取项目数值的示例文本
+     * @detail  此函数返回的字符串的长度会用于计算显示区域的宽度
+     * @return  const wchar_t*
+     */
     virtual const wchar_t* GetItemValueSampleText() const = 0;
 
+    /**
+     * @brief   显示区域是否由插件自行绘制
+     * @detail
+     *  如果返回false，则根据GetItemLableText和GetItemValueText返回的文本由主程序绘制显示区域，重写DrawItem函数将不起作用。
+     *  如果重写此函数并返回true，则必须重写DrawItem函数并在里面添加绘制显示区域的代码，
+     *  此时GetItemLableText、GetItemValueText和GetItemValueSampleText的返回值将被主程序忽略
+     * @return  bool
+     */
     virtual bool IsCustomDraw() const { return false; }
-    virtual int GetItemWidth() const { return 0; }
-    virtual void DrawItem(void* hDC, int x, int y, int w, int h, bool dark_mode) {}
-    virtual int GetItemWidthEx(void* hDC) const { return 0; }
-    virtual int OnMouseEvent(MouseEventType type, int x, int y, void* hWnd, int flag) { return 0; }
-    virtual int OnKeboardEvent(int key, bool ctrl, bool shift, bool alt, void* hWnd, int flag) { return 0; }
-    virtual int IsDrawResourceUsageGraph() const { return 0; }
-    virtual float GetResourceUsageGraphValue() const { return 0.0f; }
-};
 
-class ITMPlugin
-{
-public:
-    enum OptionReturn
-    {
-        OR_OPTION_CHANGED,
-        OR_OPTION_UNCHANGED,
-        OR_OPTION_NOT_PROVIDED
-    };
-
-    enum PluginInfoIndex
-    {
-        TMI_NAME,
-        TMI_DESCRIPTION,
-        TMI_AUTHOR,
-        TMI_COPYRIGHT,
-        TMI_VERSION,
-        TMI_URL,
-        TMI_MAX
-    };
-
-    enum ExtendedInfoIndex
-    {
-        EI_LABEL_TEXT_COLOR,
-        EI_VALUE_TEXT_COLOR,
-        EI_DRAW_TASKBAR_WND,
-        EI_NAIN_WND_NET_SPEED_SHORT_MODE,
-        EI_MAIN_WND_SPERATE_WITH_SPACE,
-        EI_MAIN_WND_UNIT_BYTE,
-        EI_MAIN_WND_UNIT_SELECT,
-        EI_MAIN_WND_NOT_SHOW_UNIT,
-        EI_MAIN_WND_NOT_SHOW_PERCENT,
-        EI_TASKBAR_WND_NET_SPEED_SHORT_MODE,
-        EI_TASKBAR_WND_SPERATE_WITH_SPACE,
-        EI_TASKBAR_WND_VALUE_RIGHT_ALIGN,
-        EI_TASKBAR_WND_NET_SPEED_WIDTH,
-        EI_TASKBAR_WND_UNIT_BYTE,
-        EI_TASKBAR_WND_UNIT_SELECT,
-        EI_TASKBAR_WND_NOT_SHOW_UNIT,
-        EI_TASKBAR_WND_NOT_SHOW_PERCENT,
-        EI_CONFIG_DIR
-    };
-
-    struct MonitorInfo
-    {
-        unsigned long long up_speed{};
-        unsigned long long down_speed{};
-        int cpu_usage{};
-        int memory_usage{};
-        int gpu_usage{};
-        int hdd_usage{};
-        int cpu_temperature{};
-        int gpu_temperature{};
-        int hdd_temperature{};
-        int main_board_temperature{};
-        int cpu_freq{};
-    };
-
-    virtual IPluginItem* GetItem(int index) = 0;
-    virtual int GetAPIVersion() const { return 5; }
-    virtual void DataRequired() = 0;
-    virtual OptionReturn ShowOptionsDialog(void* hParent) { return OR_OPTION_NOT_PROVIDED; }
-    virtual const wchar_t* GetInfo(PluginInfoIndex index) = 0;
-    virtual void OnMonitorInfo(const MonitorInfo& monitor_info) {}
-    virtual const wchar_t* GetTooltipInfo() { return L""; }
-    virtual void OnExtenedInfo(ExtendedInfoIndex index, const wchar_t* data) {}
-    virtual void* GetPluginIcon() { return nullptr; }
-    virtual int GetCommandCount() { return 0; }
-    virtual const wchar_t* GetCommandName(int command_index) { return nullptr; }
-    virtual void* GetCommandIcon(int command_index) { return nullptr; }
-    virtual void OnPluginCommand(int command_index, void* hWnd, void* para) {}
-    virtual int IsCommandChecked(int command_index) { return 0; }
-};
+    /**
+     * @brief   获取显示区域的宽度
+     * @detail
+     *  只有当CustomDraw()函数返回true时重写此函数才有效。
+     *
