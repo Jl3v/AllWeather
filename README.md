@@ -57,14 +57,6 @@ To place the temperature and dynamic icon inside a custom TrafficMonitor skin, m
 
 ---
 
-## Building from Source
-
-```bash
-cmake -B build -A x64
-cmake --build build --config Release
-```
-
-The compiled `AllWeather.dll` will be located in `build/Release/AllWeather.dll`.
 
 ## License
 
