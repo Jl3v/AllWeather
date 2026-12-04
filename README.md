@@ -90,7 +90,7 @@ Don't want to edit `skin.xml` manually? A pre-configured dark skin (matching the
 2. Copy the `YuLu_Dark_AllWeather` folder into `TrafficMonitor\skins\`.
 3. Right-click **TrafficMonitor** → **Change Skin** → select **`YuLu_Dark_AllWeather`**.
 
-> **Note:** Based on the original skin by **yxw**. The bottom-left clock slot uses the standard `DateTime.dll` plugin (`ra1YX2g1`).
+> > **Note:** Based on the [original YuLu skin](ССЫЛКА_НА_ОРИГИНАЛ) by **yxw**. The bottom-left clock slot uses the standard `DateTime.dll` plugin (`ra1YX2g1`).
 
 <a id="en-custom-skin"></a>
 ## 🧩 Custom Skin Integration (`skin.xml`)
@@ -177,7 +177,7 @@ The compiled binary will be at `build/Release/AllWeather.dll`. To build the 32-b
 2. Скопируйте папку `YuLu_Dark_AllWeather` в `TrafficMonitor\skins\`.
 3. ПКМ по **TrafficMonitor** → **Сменить скин** → выберите **`YuLu_Dark_AllWeather`**.
 
-> **Примечание:** Скин адаптирован на базе оригинала от **yxw**. Для отображения часов в левом нижнем углу используется стандартный плагин `DateTime.dll` (`ra1YX2g1`).
+> > **Примечание:** Скин адаптирован на базе [оригинального скина YuLu](ССЫЛКА_НА_ОРИГИНАЛ) от **yxw**. Для отображения часов в левом нижнем углу используется стандартный плагин `DateTime.dll` (`ra1YX2g1`).
 
 <a id="ru-custom-skin"></a>
 ## 🧩 Подключение в свой скин (`skin.xml`)
