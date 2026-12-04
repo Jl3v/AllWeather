@@ -177,7 +177,7 @@ The compiled binary will be at `build/Release/AllWeather.dll`. To build the 32-b
 2. Скопируйте папку `YuLu_Dark_AllWeather` в `TrafficMonitor\skins\`.
 3. ПКМ по **TrafficMonitor** → **Сменить скин** → выберите **`YuLu_Dark_AllWeather`**.
 
-> > **Примечание:** Скин адаптирован на базе [оригинального скина YuLu](ССЫЛКА_НА_ОРИГИНАЛ) от **yxw**. Для отображения часов в левом нижнем углу используется стандартный плагин `DateTime.dll` (`ra1YX2g1`).
+> > **Примечание:** Скин адаптирован на базе [оригинального скина YuLu](https://github.com/zhongyang219/TrafficMonitorSkin/blob/master/%E7%9A%AE%E8%82%A4%E4%B8%8B%E8%BD%BD.md#yulu) от **yxw**. Для отображения часов в левом нижнем углу используется стандартный плагин `DateTime.dll` (`ra1YX2g1`).
 
 <a id="ru-custom-skin"></a>
 ## 🧩 Подключение в свой скин (`skin.xml`)
