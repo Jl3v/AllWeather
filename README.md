@@ -72,13 +72,13 @@
 > Configuration is automatically saved to `AllWeather.ini` in TrafficMonitor's config directory.
 
 ---
+## 🎨 Ready-to-Use Skin (`YuLu_Dark_AllWeather`)
 
-## 🧩 Skin Integration (`skin.xml`)
+Don't want to edit `skin.xml` manually? A pre-configured dark skin (matching the preview screenshot) is included in [`skins/YuLu_Dark_AllWeather`](skins/YuLu_Dark_AllWeather).
 
-To display temperature and the dynamic weather icon inside a custom TrafficMonitor skin, map these two plugin item IDs in your `skin.xml`:
+1. Download the `YuLu_Dark_AllWeather` folder (or the skin archive from [**Releases**](https://github.com/Jl3v/AllWeather/releases)).
+2. Copy it into `TrafficMonitor\skins\`.
+3. Right-click **TrafficMonitor** → **Change Skin** → select **`YuLu_Dark_AllWeather`**.
 
-```xml
-<plugin_map>
-  <weather>AllWeather_Temperature</weather>
-  <weather_icon>AllWeather_Icon</weather_icon>
-</plugin_map>
+> **Note:** Based on the original skin by **yxw**. The bottom-left clock slot uses the standard `DateTime.dll` plugin (`ra1YX2g1`).
+
