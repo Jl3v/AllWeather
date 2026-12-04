@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <line x1="53.60" y1="32.00" x2="60.51" y2="32.00" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="47.27" y1="47.27" x2="52.16" y2="52.16" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="32.00" y1="53.60" x2="32.00" y2="60.51" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="16.73" y1="47.27" x2="11.84" y2="52.16" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="10.40" y1="32.00" x2="3.49" y2="32.00" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="16.73" y1="16.73" x2="11.84" y2="11.84" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="32.00" y1="10.40" x2="32.00" y2="3.49" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <line x1="47.27" y1="16.73" x2="52.16" y2="11.84" stroke="#FFAE2A" stroke-width="4.15" stroke-linecap="round"/>
+  <circle cx="32.00" cy="32.00" r="20.39" fill="#20222C"/>
+  <circle cx="32.00" cy="32.00" r="17.28" fill="#FFC638"/>
+</svg>
