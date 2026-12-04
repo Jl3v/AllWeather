@@ -90,7 +90,7 @@ Don't want to edit `skin.xml` manually? A pre-configured dark skin (matching the
 2. Copy the `YuLu_Dark_AllWeather` folder into `TrafficMonitor\skins\`.
 3. Right-click **TrafficMonitor** → **Change Skin** → select **`YuLu_Dark_AllWeather`**.
 
-> > **Note:** Based on the [original YuLu skin](ССЫЛКА_НА_ОРИГИНАЛ) by **yxw**. The bottom-left clock slot uses the standard `DateTime.dll` plugin (`ra1YX2g1`).
+> > **Note:** Based on the [original YuLu skin]([ССЫЛКА_НА_ОРИГИНАЛ](https://github.com/zhongyang219/TrafficMonitorSkin/blob/master/%E7%9A%AE%E8%82%A4%E4%B8%8B%E8%BD%BD.md#yulu)) by **yxw**. The bottom-left clock slot uses the standard `DateTime.dll` plugin (`ra1YX2g1`).
 
 <a id="en-custom-skin"></a>
 ## 🧩 Custom Skin Integration (`skin.xml`)
