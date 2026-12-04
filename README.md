@@ -31,10 +31,10 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="assets/widget_preview.png" alt="AllWeather Widget Preview" width="220"/>
+        <img src="assets/icons/widget_preview.png" alt="AllWeather Widget Preview" width="220"/>
       </td>
       <td align="center">
-        <img src="assets/settings_dialog.png" alt="AllWeather Settings Dialog" width="420"/>
+        <img src="assets/icons/settings_dialog.png" alt="AllWeather Settings Dialog" width="420"/>
       </td>
     </tr>
   </table>
