@@ -31,11 +31,9 @@
     </tr>
     <tr>
       <td align="center">
-        <!-- Загрузи assets/widget_preview.png или вставь прямую ссылку GitHub -->
         <img src="assets/widget_preview.png" alt="AllWeather Widget Preview" width="220"/>
       </td>
       <td align="center">
-        <!-- Загрузи assets/settings_dialog.png или вставь прямую ссылку GitHub -->
         <img src="assets/settings_dialog.png" alt="AllWeather Settings Dialog" width="420"/>
       </td>
     </tr>
@@ -102,3 +100,119 @@ To display temperature and the dynamic weather icon inside your own TrafficMonit
   <weather>AllWeather_Temperature</weather>
   <weather_icon>AllWeather_Icon</weather_icon>
 </plugin_map>
+```
+
+Example layout entries inside `<layout_l>`:
+
+```xml
+<weather_icon x="91.75" y="143.50" width="32.87" align="0" show="1"/>
+<weather x="126.50" y="147.69" width="52.00" align="0" show="1"/>
+```
+
+> **Tip:** If you use Fahrenheit (`°F`) without integer rounding (e.g., `+102.4 °F`), set the `<weather>` width to at least `52` px so the trailing `F` is never clipped.
+
+<a id="en-build"></a>
+## 🛠️ Building from Source
+
+Requires **Visual Studio 2019/2022** (Desktop development with C++) and **CMake 3.16+**:
+
+```bash
+cmake -B build -A x64
+cmake --build build --config Release
+```
+
+The compiled binary will be at `build/Release/AllWeather.dll`. To build the 32-bit version, replace `-A x64` with `-A Win32`.
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+---
+
+<a id="ru"></a>
+# 🇷🇺 Русский
+
+<a id="ru-features"></a>
+## ✨ Возможности
+
+- 🌍 **Погода по всему миру без API-ключей:** работает через [Open-Meteo](https://open-meteo.com/) с автоматическим выбором точной метеомодели. Не требует регистрации, ключей и подписок.
+- 🎨 **Динамические векторные иконки (GDI+):** чёткая нативная векторная отрисовка со сглаживанием и автоматическим переключением день/ночь.
+- 🔎 **Умный глобальный поиск + 36 столиц:** 36 популярных мировых столиц встроены для мгновенного выбора, а поиск находит любой город мира на любом языке и в любом регистре (например, `москва`, `london`, `tokio`, `北京`) с указанием региона и страны.
+- 🌐 **7 языков интерфейса (переключение на лету):** Русский, English, Español, Português, Deutsch, Français, 简体中文 — язык определяется автоматически по системе при первом запуске.
+- 🌡️ **Гибкое отображение:** переключение **°C / °F**, знак `+` для плюсовых температур, округление до целого градуса и настройка интервала обновления (`10`, `15`, `30` или `60` мин).
+- ⚡ **Лёгкий и автономный:** чистый нативный C++ (`x64` и `x86`) со статической линковкой (`/MT`) — работает из коробки без установки VC++ Redistributable и .NET.
+
+<a id="ru-icons"></a>
+## 🎨 Динамические погодные иконки
+
+| Погодное условие | День | Ночь |
+| :--- | :---: | :---: |
+| **Ясно** | <img src="assets/icons/clear_day.svg" width="28" alt="Ясно (день)"/> | <img src="assets/icons/clear_night.svg" width="28" alt="Ясно (ночь)"/> |
+| **Переменная облачность** | <img src="assets/icons/partly_day.svg" width="28" alt="Переменная облачность (день)"/> | <img src="assets/icons/partly_night.svg" width="28" alt="Переменная облачность (ночь)"/> |
+| **Пасмурно** | <img src="assets/icons/overcast_day.svg" width="28" alt="Пасмурно (день)"/> | <img src="assets/icons/overcast_night.svg" width="28" alt="Пасмурно (ночь)"/> |
+| **Туман / Дымка** | <img src="assets/icons/fog_day.svg" width="28" alt="Туман (день)"/> | <img src="assets/icons/fog_night.svg" width="28" alt="Туман (ночь)"/> |
+| **Слабый дождь** | <img src="assets/icons/light_rain_day.svg" width="28" alt="Слабый дождь (день)"/> | <img src="assets/icons/light_rain_night.svg" width="28" alt="Слабый дождь (ночь)"/> |
+| **Сильный дождь** | <img src="assets/icons/heavy_rain_day.svg" width="28" alt="Сильный дождь (день)"/> | <img src="assets/icons/heavy_rain_night.svg" width="28" alt="Сильный дождь (ночь)"/> |
+| **Снег** | <img src="assets/icons/snow_day.svg" width="28" alt="Снег (день)"/> | <img src="assets/icons/snow_night.svg" width="28" alt="Снег (ночь)"/> |
+| **Гроза** | <img src="assets/icons/storm_day.svg" width="28" alt="Гроза (день)"/> | <img src="assets/icons/storm_night.svg" width="28" alt="Гроза (ночь)"/> |
+
+<a id="ru-install"></a>
+## 📥 Установка
+
+1. Скачайте **`AllWeather-x64.zip`** (или **`AllWeather-x86.zip`** для 32-битного TrafficMonitor) со страницы [**Releases**](https://github.com/Jl3v/AllWeather/releases).
+2. Полностью закройте **TrafficMonitor** (ПКМ → **Выход**).
+3. Распакуйте `AllWeather.dll` в папку `TrafficMonitor\plugins\`.
+4. Запустите **TrafficMonitor** → ПКМ → **Другие функции** → **Управление плагинами** → выберите **AllWeather** → **Опции**, чтобы указать язык, город и формат температуры.
+
+> Настройки автоматически сохраняются в файл `AllWeather.ini` в папке конфигурации TrafficMonitor.
+
+<a id="ru-skin"></a>
+## 🖼️ Готовый скин (`YuLu_Dark_AllWeather`)
+
+Не хотите править `skin.xml` вручную? Готовый тёмный скин со скриншота уже лежит в репозитории: [`YuLu_Dark_AllWeather/`](YuLu_Dark_AllWeather).
+
+1. Скачайте папку `YuLu_Dark_AllWeather` (или архив **`YuLu_Dark_AllWeather_Skin.zip`** из раздела [**Releases**](https://github.com/Jl3v/AllWeather/releases)).
+2. Скопируйте папку `YuLu_Dark_AllWeather` в `TrafficMonitor\skins\`.
+3. ПКМ по **TrafficMonitor** → **Сменить скин** → выберите **`YuLu_Dark_AllWeather`**.
+
+> **Примечание:** Скин адаптирован на базе оригинала от **yxw**. Для отображения часов в левом нижнем углу используется стандартный плагин `DateTime.dll` (`ra1YX2g1`).
+
+<a id="ru-custom-skin"></a>
+## 🧩 Подключение в свой скин (`skin.xml`)
+
+Чтобы вывести температуру и динамическую иконку погоды в собственном скине TrafficMonitor, добавьте ID элементов плагина в секцию `<plugin_map>` файла `skin.xml`:
+
+```xml
+<plugin_map>
+  <weather>AllWeather_Temperature</weather>
+  <weather_icon>AllWeather_Icon</weather_icon>
+</plugin_map>
+```
+
+Пример расположения элементов внутри `<layout_l>`:
+
+```xml
+<weather_icon x="91.75" y="143.50" width="32.87" align="0" show="1"/>
+<weather x="126.50" y="147.69" width="52.00" align="0" show="1"/>
+```
+
+> **Совет:** Если вы используете Фаренгейты (`°F`) без округления (например, `+102.4 °F`), задайте ширину поля `<weather>` не меньше `52` px, чтобы крайняя буква `F` не обрезалась.
+
+<a id="ru-build"></a>
+## 🛠️ Сборка из исходников
+
+Потребуются **Visual Studio 2019/2022** (разработка классических приложений на C++) и **CMake 3.16+**:
+
+```bash
+cmake -B build -A x64
+cmake --build build --config Release
+```
+
+Готовый файл появится по пути `build/Release/AllWeather.dll`. Для 32-битной сборки замените `-A x64` на `-A Win32`.
+
+<p align="right"><a href="#top">↑ Наверх</a></p>
+
+---
+
+## 📄 License / Лицензия
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.  
+Weather data provided by [Open-Meteo.com](https://open-meteo.com/).
