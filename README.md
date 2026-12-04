@@ -3,8 +3,8 @@
 
 # 🌤️ AllWeather
 
-**Worldwide weather plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) with dynamic day/night vector icons — no API keys required.**  
-*Погодный плагин для TrafficMonitor с динамическими векторными иконками (день/ночь) и поиском по всему миру без API-ключей.*
+**Worldwide weather plugin for [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) with dynamic sunrise/sunset vector icons — no API keys required.**  
+*Погодный плагин для TrafficMonitor с динамическими векторными иконками (смена дня и ночи по реальному восходу и закату) и поиском по всему миру без API-ключей.*
 
 [![Build AllWeather](https://github.com/Jl3v/AllWeather/actions/workflows/main.yml/badge.svg)](https://github.com/Jl3v/AllWeather/actions/workflows/main.yml)
 [![Latest Release](https://img.shields.io/github/v/release/Jl3v/AllWeather?include_prereleases&color=brightgreen)](https://github.com/Jl3v/AllWeather/releases)
@@ -49,7 +49,7 @@
 ## ✨ Features
 
 - 🌍 **Worldwide Weather (Zero Setup):** Powered by [Open-Meteo](https://open-meteo.com/) with automatic weather model selection. No registration, no API keys, no rate-limit headaches.
-- 🎨 **Dynamic GDI+ Vector Icons:** Crisp anti-aliased icons drawn natively with automatic day/night switching.
+- 🎨 **Dynamic GDI+ Vector Icons:** Crisp anti-aliased icons drawn natively with automatic day/night switching based on real sunrise and sunset times for your selected city (powered by Open-Meteo `is_day` — adapting naturally to summer and winter daylight hours instead of a fixed clock schedule).
 - 🔎 **Smart Global Search + 36 Capitals:** Pick from 36 built-in world capitals (instant load) or search any city on Earth in any language or case (e.g., `london`, `москва`, `tokio`, `北京`), with region & country disambiguation.
 - 🌐 **7 UI Languages (Instant Switching):** English, Русский, Español, Português, Deutsch, Français, 简体中文 — auto-detected from Windows UI language on first launch.
 - 🌡️ **Flexible Display:** Toggle **°C / °F**, optional `+` sign for positive temperatures, integer rounding, and configurable refresh interval (`10`, `15`, `30`, or `60` min).
@@ -57,6 +57,8 @@
 
 <a id="en-icons"></a>
 ## 🎨 Dynamic Weather Icons
+
+Icons automatically switch between daytime (sun) and nighttime (crescent moon) according to the actual astronomical sunrise and sunset at the selected city's coordinates:
 
 | Condition | Day | Night |
 | :--- | :---: | :---: |
@@ -134,7 +136,7 @@ The compiled binary will be at `build/Release/AllWeather.dll`. To build the 32-b
 ## ✨ Возможности
 
 - 🌍 **Погода по всему миру без API-ключей:** работает через [Open-Meteo](https://open-meteo.com/) с автоматическим выбором точной метеомодели. Не требует регистрации, ключей и подписок.
-- 🎨 **Динамические векторные иконки (GDI+):** чёткая нативная векторная отрисовка со сглаживанием и автоматическим переключением день/ночь.
+- 🎨 **Динамические векторные иконки (GDI+):** чёткая нативная векторная отрисовка со сглаживанием и автоматическим переключением день/ночь по реальному времени восхода и заката солнца в выбранном городе (через параметр Open-Meteo `is_day` — без жёсткой привязки к часам, поэтому летом иконка дольше остаётся дневной, а зимой раньше переходит на ночную).
 - 🔎 **Умный глобальный поиск + 36 столиц:** 36 популярных мировых столиц встроены для мгновенного выбора, а поиск находит любой город мира на любом языке и в любом регистре (например, `москва`, `london`, `tokio`, `北京`) с указанием региона и страны.
 - 🌐 **7 языков интерфейса (переключение на лету):** Русский, English, Español, Português, Deutsch, Français, 简体中文 — язык определяется автоматически по системе при первом запуске.
 - 🌡️ **Гибкое отображение:** переключение **°C / °F**, знак `+` для плюсовых температур, округление до целого градуса и настройка интервала обновления (`10`, `15`, `30` или `60` мин).
@@ -142,6 +144,8 @@ The compiled binary will be at `build/Release/AllWeather.dll`. To build the 32-b
 
 <a id="ru-icons"></a>
 ## 🎨 Динамические погодные иконки
+
+Смена дневных (солнце) и ночных (полумесяц) иконок происходит по фактическому астрономическому восходу и закату солнца для координат выбранного города:
 
 | Погодное условие | День | Ночь |
 | :--- | :---: | :---: |
