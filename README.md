@@ -46,12 +46,14 @@
 
 | Condition | Day | Night |
 | :--- | :---: | :---: |
-| Clear sky | ☀️ Sun with rays | 🌙 Grey crescent moon |
-| Partly cloudy / Overcast | ⛅ Sun + cloud | ☁️ Moon + cloud |
-| Fog / Mist | 🌫️ Sun + fog lines | 🌫️ Moon + fog lines |
-| Light / Heavy rain | 🌧️ Rain streaks | 🌧️ Rain streaks |
-| Snow | ❄️ Snowflakes | ❄️ Snowflakes |
-| Thunderstorm | ⛈️ Lightning bolt | ⛈️ Lightning bolt |
+| **Clear sky** | <img src="assets/icons/clear_day.svg" width="28" alt="Clear day"/> | <img src="assets/icons/clear_night.svg" width="28" alt="Clear night"/> |
+| **Partly cloudy** | <img src="assets/icons/partly_day.svg" width="28" alt="Partly cloudy day"/> | <img src="assets/icons/partly_night.svg" width="28" alt="Partly cloudy night"/> |
+| **Overcast** | <img src="assets/icons/overcast_day.svg" width="28" alt="Overcast day"/> | <img src="assets/icons/overcast_night.svg" width="28" alt="Overcast night"/> |
+| **Fog / Mist** | <img src="assets/icons/fog_day.svg" width="28" alt="Fog day"/> | <img src="assets/icons/fog_night.svg" width="28" alt="Fog night"/> |
+| **Light rain** | <img src="assets/icons/light_rain_day.svg" width="28" alt="Light rain day"/> | <img src="assets/icons/light_rain_night.svg" width="28" alt="Light rain night"/> |
+| **Heavy rain** | <img src="assets/icons/heavy_rain_day.svg" width="28" alt="Heavy rain day"/> | <img src="assets/icons/heavy_rain_night.svg" width="28" alt="Heavy rain night"/> |
+| **Snow** | <img src="assets/icons/snow_day.svg" width="28" alt="Snow day"/> | <img src="assets/icons/snow_night.svg" width="28" alt="Snow night"/> |
+| **Thunderstorm** | <img src="assets/icons/storm_day.svg" width="28" alt="Thunderstorm day"/> | <img src="assets/icons/storm_night.svg" width="28" alt="Thunderstorm night"/> |
 
 - 🔎 **Smart Global Search + 36 Capitals:** Pick from 36 built-in world capitals (instant load) or search any city on Earth in any language or case (e.g., `london`, `москва`, `tokio`, `北京`), with region & country disambiguation.
 - 🌐 **7 UI Languages (Instant Switching):** English, Русский, Español, Português, Deutsch, Français, 简体中文 — auto-detected from Windows UI language on first launch.
