@@ -74,7 +74,7 @@
 ---
 ## 🎨 Ready-to-Use Skin (`YuLu_Dark_AllWeather`)
 
-Don't want to edit `skin.xml` manually? A pre-configured dark skin (matching the preview screenshot) is included in [`YuLu_Dark_AllWeather`](YuLu_Dark_AllWeather).
+Don't want to edit `skin.xml` manually? A pre-configured dark skin (matching the preview screenshot) is included right in this repository: [`YuLu_Dark_AllWeather/`](YuLu_Dark_AllWeather).
 
 1. Download the `YuLu_Dark_AllWeather` folder (or the skin archive from [**Releases**](https://github.com/Jl3v/AllWeather/releases)).
 2. Copy it into `TrafficMonitor\skins\`.
